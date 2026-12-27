@@ -51,7 +51,6 @@ let poz = 0, zeton = 0;
 const trenutni = () => REDOSLED[((poz % 4) + 4) % 4];
 const cekaj = ms => new Promise(r => setTimeout(r, mirno ? 0 : ms));
 
-const vrsta = c => ['jabuka', 'kajsija', 'sljiva'].find(k => c.classList.contains(k));
 function masi(lik) {
   const r = $('.ruka-d', lik);
   if (!r || mirno) return;
@@ -76,8 +75,6 @@ async function prikazi(prvi) {
 }
 const pomeri = s => {
   poz += s; prikazi(); zvuk.zamah({ direktno: false });
-  const m = $$('.mesto')[((poz % 8) + 8) % 8], z = zeton;
-  setTimeout(() => { if (z === zeton) $$('.cudo', m).forEach((c, i) => setTimeout(() => zvuk.glas(vrsta(c), c, { direktno: false }), i * 260)); }, 900);
 };
 prikazi(true);
 
@@ -253,7 +250,7 @@ if (!mirno) (function trepni() {
 // Klik na čudovište: skoči i mahne
 document.addEventListener('click', e => {
   const c = e.target.closest('.stub .cudo,.mesto .cudo,.profesor .cudo'); if (!c) return;
-  skok(c, 70); masi(c); zvuk.glas(vrsta(c), c);
+  skok(c, 70); masi(c); zvuk.skok();
 });
 
 /* ---------- zvuk i igre ---------- */

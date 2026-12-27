@@ -78,7 +78,7 @@ export default function (telo, { zvuk, poruka, skloni, izbor, zatvori }) {
     } else { S.ugao = Math.max(-1.45, S.ugao - dt * 6); S.y = Math.max(0, S.y - 700 * dt); if (S.ugao <= -1.45 && S.y === 0) kraj(); }
     crtaj();
   }
-  function padni() { stanje = 'pao'; zvuk.udar(); zvuk.tempo(1); zvuk.glas(ko, null, { raspolozenje: -1 }); try { navigator.vibrate?.(40); } catch {} }
+  function padni() { stanje = 'pao'; zvuk.udar(); zvuk.tempo(1); try { navigator.vibrate?.(40); } catch {} }
   function kraj() {
     stanje = 'kraj'; const m = Math.floor(S.x / 40), nov = m > rekord; if (nov) { rekord = m; try { localStorage.setItem(KLJUC, m); } catch {} if (S.r) zvuk.pobeda(); }
     poruka({ naslov: `${m} METARA`, tekst: `${nov ? 'Novi rekord.' : `Rekord je ${rekord} m.`} Sakupljeno rolnica: ${S.r}.`, dugmad: [['Još jednom', kreni], ['Promeni trkača', () => { resetuj(); stanje = 'spreman'; poc.hidden = false; crtaj(); }]] });

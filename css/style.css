@@ -119,7 +119,6 @@ position:relative;z-index:3;margin-top:calc(var(--kos)*-1);height:max(100vh,660p
 .zvuk:not(.vrh-je-tu):not([aria-pressed=true]){transform:translateY(-120px);visibility:hidden}
 .zvucnik[hidden]{display:none!important}
 .ima-zvuk .vrh{padding-right:calc(var(--ivica) + 48px + 12px)}
-.usta{transition:transform .06s linear}.usne .usta{transform:scaleY(.4)}
 .muzika .glava{transition:transform .2s var(--e);transform:rotate(3deg)}.muzika .levo .glava{transform:rotate(-3deg)}
 
 /* igre */

@@ -45,8 +45,8 @@ export default function (telo, { zvuk, masi, skok, prati, izbor }) {
     if (kraj.ko) rez[kraj.ko]++; prvi = prvi === 'x' ? 'o' : 'x'; crtaj();
     if (!kraj.ko) { zvuk.nereseno(); status('Nerešeno. Dodirni tablu za novu partiju.'); }
     else if (dvoje()) { zvuk.pobeda(); status(`${kraj.ko === 'x' ? 'Iks' : 'Oks'} je pobedio. Dodirni tablu za novu partiju.`); }
-    else if (kraj.ko === 'x') { zvuk.pobeda(); status('Tvoja pobeda. Dodirni tablu za novu partiju.'); setTimeout(() => cudo() && zvuk.glas(protiv, cudo(), { raspolozenje: -1 }), 500); }
-    else { zvuk.glas(protiv, cudo()); skok(cudo(), 50); masi(cudo()); status(`${PROTIV[protiv].ime} je pobedila. Dodirni tablu za novu partiju.`); }
+    else if (kraj.ko === 'x') { zvuk.pobeda(); status('Tvoja pobeda. Dodirni tablu za novu partiju.'); }
+    else { zvuk.nereseno(); skok(cudo(), 50); masi(cudo()); status(`${PROTIV[protiv].ime} je pobedila. Dodirni tablu za novu partiju.`); }
   }
   let krajU = 0;
   tabla.addEventListener('click', e => {
@@ -54,7 +54,7 @@ export default function (telo, { zvuk, masi, skok, prati, izbor }) {
     const i = polja.indexOf(e.target.closest('button')); if (i < 0 || t[i] || (!dvoje() && na === 'o')) return;
     odigraj(i); if (kraj) krajU = performance.now();
   });
-  $('.iks-lik').addEventListener('click', () => { const c = cudo(); if (c) { zvuk.glas(protiv, c); skok(c, 40); } });
+  $('.iks-lik').addEventListener('click', () => { const c = cudo(); if (c) { zvuk.skok(); skok(c, 40); } });
   const stariOdigraj = odigraj; // vreme kraja važi i kad poslednji potez odigra čudovište
   odigraj = i => { stariOdigraj(i); if (kraj) krajU = performance.now(); };
   lik(); nova();
