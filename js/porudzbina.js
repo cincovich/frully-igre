@@ -1,3 +1,4 @@
+import { Dodirni } from './uredjaj.js';
 import { PRIJEM, INSTAGRAM } from './podesavanja.js';
 
 const KLJUC = 'frully-igre-porudzbina';
@@ -37,7 +38,7 @@ export function postaviPorudzbinu({ REDOSLED, UKUSI, MAX, naPromenu, uspeh = () 
   function osvezi() {
     const n = ukupno();
     $('.k-lista').replaceChildren(...stavke().map(s => { const li = document.createElement('li'); li.textContent = `${s.kolicina} × ${s.ukus}`; return li; }));
-    $('.k-ukupno').textContent = n ? `Ukupno ${n} ${kutija(n)}, ${n * 6} rolnica` : 'Dodirni kutiju da je dodaš u porudžbinu.';
+    $('.k-ukupno').textContent = n ? `Ukupno ${n} ${kutija(n)}, ${n * 6} rolnica` : `${Dodirni} kutiju da je dodaš u porudžbinu.`;
     if (n) $('.g-korpa').textContent = '';
     naPromenu(korpa);
   }

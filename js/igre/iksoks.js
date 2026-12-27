@@ -1,4 +1,5 @@
 import { monster } from '../monsters.js';
+import { Dodirni } from '../uredjaj.js';
 import { iksSvg, oksSvg } from './crtezi.js';
 
 const LINIJE = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
@@ -43,10 +44,10 @@ export default function (telo, { zvuk, masi, skok, prati, izbor }) {
     t[i] = na; zvuk.pop(na === 'x' ? 0 : -5); kraj = pobednik(t);
     if (!kraj) { na = na === 'x' ? 'o' : 'x'; crtaj(); return red(); }
     if (kraj.ko) rez[kraj.ko]++; prvi = prvi === 'x' ? 'o' : 'x'; crtaj();
-    if (!kraj.ko) { zvuk.nereseno(); status('Nerešeno. Dodirni tablu za novu partiju.'); }
-    else if (dvoje()) { zvuk.pobeda(); status(`${kraj.ko === 'x' ? 'Iks' : 'Oks'} je pobedio. Dodirni tablu za novu partiju.`); }
-    else if (kraj.ko === 'x') { zvuk.pobeda(); status('Tvoja pobeda. Dodirni tablu za novu partiju.'); }
-    else { zvuk.nereseno(); skok(cudo(), 50); masi(cudo()); status(`${PROTIV[protiv].ime} je pobedila. Dodirni tablu za novu partiju.`); }
+    if (!kraj.ko) { zvuk.nereseno(); status(`Nerešeno. ${Dodirni} tablu za novu partiju.`); }
+    else if (dvoje()) { zvuk.pobeda(); status(`${kraj.ko === 'x' ? 'Iks' : 'Oks'} je pobedio. ${Dodirni} tablu za novu partiju.`); }
+    else if (kraj.ko === 'x') { zvuk.pobeda(); status(`Tvoja pobeda. ${Dodirni} tablu za novu partiju.`); }
+    else { zvuk.nereseno(); skok(cudo(), 50); masi(cudo()); status(`${PROTIV[protiv].ime} je pobedila. ${Dodirni} tablu za novu partiju.`); }
   }
   let krajU = 0;
   tabla.addEventListener('click', e => {
