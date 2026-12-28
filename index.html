@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mouse+Memoirs&family=Work+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=261228014855">
-<link rel="modulepreload" href="js/main.js?v=261228014855"><link rel="modulepreload" href="js/monsters.js?v=261228014855"><link rel="modulepreload" href="js/logo.js?v=261228014855"><link rel="modulepreload" href="js/zvuk.js?v=261228014855"><link rel="modulepreload" href="js/igraonica.js?v=261228014855"><link rel="modulepreload" href="js/igre/crtezi.js?v=261228014855"><link rel="modulepreload" href="js/porudzbina.js?v=261228014855"><link rel="modulepreload" href="js/podesavanja.js?v=261228014855"><link rel="modulepreload" href="js/uredjaj.js?v=261228014855"><link rel="modulepreload" href="js/napredak.js?v=261228014855"><link rel="modulepreload" href="js/garderoba.js?v=261228014855"><link rel="modulepreload" href="js/nalog.js?v=261228014855">
+<link rel="stylesheet" href="css/style.css?v=261228015234">
+<link rel="modulepreload" href="js/main.js?v=261228015234"><link rel="modulepreload" href="js/monsters.js?v=261228015234"><link rel="modulepreload" href="js/logo.js?v=261228015234"><link rel="modulepreload" href="js/zvuk.js?v=261228015234"><link rel="modulepreload" href="js/igraonica.js?v=261228015234"><link rel="modulepreload" href="js/igre/crtezi.js?v=261228015234"><link rel="modulepreload" href="js/porudzbina.js?v=261228015234"><link rel="modulepreload" href="js/podesavanja.js?v=261228015234"><link rel="modulepreload" href="js/uredjaj.js?v=261228015234">
 <script>document.documentElement.classList.add('js');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('spremno')){h.classList.add('spremno');var u=document.querySelector('.ucitavanje');u&&u.classList.add('gotovo')}},7000)</script>
 </head>
 <body>
@@ -85,7 +85,7 @@
     <ul class="cinjenice"><li>Bez dodatog šećera</li><li>Bez glutena</li><li>Bez aditiva</li><li>Posno</li><li>Vegansko</li></ul>
   </div>
   <div class="r-desno">
-    <details><summary>Kako je slatko ako nema dodatog šećera?</summary><p>Zamislite šljivu i suvu šljivu. Kad se voće suši, gubi deo vode, a šećeri koji su već u njemu ostaju. Zato je suvo voće slađe iako mu ništa nije dodato.</p></details>
+    <details open><summary>Kako je slatko ako nema dodatog šećera?</summary><p>Zamislite šljivu i suvu šljivu. Kad se voće suši, gubi deo vode, a šećeri koji su već u njemu ostaju. Zato je suvo voće slađe iako mu ništa nije dodato.</p></details>
     <details><summary>Zašto onda na kutiji piše „od kojih šećeri“?</summary><p>Taj broj pokazuje koliko šećera ukupno ima u rolnici, uključujući i one iz voća. „Bez dodatog šećera“ govori o tome kako je rolnica napravljena.</p></details>
     <details><summary>Kako se čuvaju?</summary><p>U frižideru. Hladnoća pomaže da rolnice duže zadrže svežinu, u okviru roka navedenog na pakovanju. Jedu se i hladne i na sobnoj temperaturi, a ukus se malo razlikuje.</p></details>
   </div>
@@ -118,21 +118,18 @@
 
 <section class="igre" id="igre">
   <h2>iGRAJ SE SA ČUDOViŠTiMA</h2>
-  <div class="igraliste">
-    <div class="ja">
-      <input type="text" maxlength="12" placeholder="Upiši svoje ime" aria-label="Tvoje ime" autocomplete="off" spellcheck="false" enterkeyhint="done">
-      <button class="ja-lik" data-obuci aria-label="Obuci svoje čudovište"></button>
-      <div class="ja-red"><span class="frul"><img src="assets/frulica.svg" alt="Frulice" loading="lazy"><b>0</b></span><button class="dugme zuto" data-obuci>Obuci čudovište</button></div>
-      <div class="ja-nalog"></div>
-    </div>
-    <div class="karte">
-      <button class="karta k-trka" data-igra="trka"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">TRKA ZA ROLNiCAMA</span><span class="k-dan"></span></button>
-      <button class="karta k-rec" data-igra="rec"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">SASTAVi ReČ</span><span class="k-dan"></span></button>
-      <button class="karta k-spoji" data-igra="spoji"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">SPOJi TRi</span><span class="k-dan"></span></button>
-      <button class="karta k-uhvati" data-igra="uhvati"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">UHVATi VOĆe</span><span class="k-dan"></span></button>
-      <button class="karta k-memorija" data-igra="memorija"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">MEMORiJA</span><span class="k-dan"></span></button>
-      <button class="karta k-lavirint" data-igra="lavirint"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">LAViRiNT</span><span class="k-dan"></span></button>
-    </div>
+  <div class="karte">
+    <button class="karta k-trka" data-igra="trka"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">TRKA ZA ROLNiCAMA</span></button>
+    <button class="karta k-iksoks" data-igra="iksoks"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">iKS-OKS</span></button>
+    <button class="karta k-puzle" data-igra="puzle"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">PUZLe</span></button>
+    <button class="karta k-rolnica" data-igra="rolnica"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">NAPRAVi ROLNiCU</span></button>
+    <button class="karta k-uhvati" data-igra="uhvati"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">UHVATi VOĆe</span></button>
+    <button class="karta k-memorija" data-igra="memorija"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">MEMORiJA</span></button>
+    <button class="karta k-obuci" data-igra="obuci"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">OBUCi ČUDOViŠTe</span></button>
+    <button class="karta k-melodija" data-igra="melodija"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">PONOVi MELODiJU</span></button>
+    <button class="karta k-viri" data-igra="viri"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">KO ViRi</span></button>
+    <button class="karta k-lavirint" data-igra="lavirint"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">LAViRiNT</span></button>
+    <button class="karta k-spoji" data-igra="spoji"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">SPOJi TRi</span></button>
   </div>
 </section>
 </main>
@@ -142,6 +139,6 @@
   <p>Ručno pravljene voćne rolnice</p>
   <a href="https://www.instagram.com/frully_rs/" target="_blank" rel="noopener">Instagram: @frully_rs</a>
 </footer>
-<script type="module" src="js/main.js?v=261228014855"></script>
+<script type="module" src="js/main.js?v=261228015234"></script>
 </body>
 </html>
