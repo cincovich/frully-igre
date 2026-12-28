@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frully: voćne rolnice sa mekanim nadevom</title>
+<meta name="description" content="Ručno pravljene voćne rolnice za decu i odrasle. Posne, veganske, bez glutena, bez dodatog šećera i bez aditiva. Šljiva i brauni, jabuka i baklava, Dubai kajsija.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2650b0">
+<meta property="og:title" content="Frully voćne rolnice">
+<meta property="og:description" content="Kora od pravog voća, unutra mekan nadev. Posno, bez glutena i bez dodatog šećera.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mouse+Memoirs&family=Work+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=261228020059">
+<link rel="modulepreload" href="js/main.js?v=261228020059"><link rel="modulepreload" href="js/monsters.js?v=261228020059"><link rel="modulepreload" href="js/logo.js?v=261228020059"><link rel="modulepreload" href="js/zvuk.js?v=261228020059"><link rel="modulepreload" href="js/igraonica.js?v=261228020059"><link rel="modulepreload" href="js/igre/crtezi.js?v=261228020059"><link rel="modulepreload" href="js/porudzbina.js?v=261228020059"><link rel="modulepreload" href="js/podesavanja.js?v=261228020059"><link rel="modulepreload" href="js/uredjaj.js?v=261228020059"><link rel="modulepreload" href="js/napredak.js?v=261228020059"><link rel="modulepreload" href="js/garderoba.js?v=261228020059"><link rel="modulepreload" href="js/nalog.js?v=261228020059">
+<script>document.documentElement.classList.add('js');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('spremno')){h.classList.add('spremno');var u=document.querySelector('.ucitavanje');u&&u.classList.add('gotovo')}},7000)</script>
+</head>
+<body>
+<div class="ucitavanje" aria-hidden="true"><div class="u-logo" data-logo></div></div>
+
+<header class="vrh">
+  <a href="#pocetak" class="logo" aria-label="Frully, početak" data-logo></a>
+  <nav aria-label="Glavni meni">
+    <a href="#ukusi">Ukusi</a>
+    <a href="#nastanak">Kako nastaju</a>
+    <a href="#roditelji">Za roditelje</a>
+    <a href="#igre">Igre</a>
+  </nav>
+  <a href="#porudzbina" class="dugme zuto">Poruči</a>
+</header>
+<button class="zvuk zvucnik"></button>
+
+<main>
+<section class="hero" id="pocetak">
+  <div class="hero-krug" aria-hidden="true"></div>
+  <div class="hero-tekst">
+    <h1>SLATKO OD <span>PRAVOG VOĆA</span></h1>
+    <p>Ručno pravljene rolnice za decu i odrasle. Spolja kora od voća, unutra mekan nadev koji podseća na omiljene deserte.</p>
+    <div class="dugmad"><a href="#ukusi" class="dugme zuto">Izaberi ukus</a><a href="#roditelji" class="dugme linija">Šta je unutra</a><a href="#igre" class="dugme linija">Igrice</a></div>
+  </div>
+  <div class="podijum" aria-hidden="true">
+    <div class="stub s1" data-lik="jabuka"><img src="assets/rolnica-jabuka.webp" alt=""></div>
+    <div class="stub s2" data-lik="kajsija"><img src="assets/rolnica-kajsija.webp" alt=""></div>
+    <div class="stub s3" data-lik="sljiva"><img src="assets/rolnica-sljiva.webp" alt=""></div>
+  </div>
+</section>
+
+<section class="ukusi" id="ukusi" data-ukus="sljiva" aria-roledescription="karusel" aria-label="Ukusi" tabindex="-1">
+  <h2 class="naslov-ukusa" aria-live="polite"><span class="rec leva"><b>ŠLJiVA &amp;</b></span> <span class="rec desna"><b>BRAUNi</b></span></h2>
+  <div class="rolnice" aria-hidden="true">
+    <img class="rol" data-za="sljiva" src="assets/rolnica-sljiva.webp" alt="">
+    <img class="rol" data-za="jabuka" src="assets/rolnica-jabuka.webp" alt="">
+    <img class="rol" data-za="kajsija" src="assets/rolnica-kajsija.webp" alt="">
+    <img class="rol m1" data-za="miks" src="assets/rolnica-jabuka.webp" alt="">
+    <img class="rol m2" data-za="miks" src="assets/rolnica-kajsija.webp" alt="">
+    <img class="rol m3" data-za="miks" src="assets/rolnica-sljiva.webp" alt="">
+  </div>
+  <div class="tocak" aria-hidden="true"></div>
+  <p class="opis"></p>
+  <div class="detalj"><p>6 rolnica<br>180 g</p><a href="#porudzbina" class="dugme" data-u-korpu>Dodaj kutiju</a></div>
+  <div class="komande">
+    <button class="strelica" data-smer="-1" aria-label="Prethodni ukus"><svg viewBox="0 0 48 48"><path d="M30 8L14 24L30 40"/></svg></button>
+    <div class="izbor"></div>
+    <button class="strelica" data-smer="1" aria-label="Sledeći ukus"><svg viewBox="0 0 48 48"><path d="M18 8L34 24L18 40"/></svg></button>
+  </div>
+</section>
+
+<section class="nastanak" id="nastanak" aria-label="Kako nastaje rolnica">
+  <div class="lepljivo">
+    <div class="koraci">
+      <div class="korak on"><h2>KREĆE OD SVEŽeG VOĆA</h2><p>Šljiva, jabuka i kajsija. Od svake pravimo posebnu koru.</p></div>
+      <div class="korak"><h2>VOĆe SE SUŠi, SLATKO OSTAJe</h2><p>U dehidratoru voće gubi deo vode, pa njegova prirodna slatkoća više dolazi do izražaja.</p></div>
+      <div class="korak"><h2>NA KORU iDe NADeV</h2><p>Mekan i inspirisan desertom: brauni, baklava ili pistać i kadaif.</p></div>
+      <div class="korak"><h2>MOTAMO RUČNO</h2><p>Dva ukusa u jednom zalogaju, šest rolnica u kutiji.</p></div>
+    </div>
+    <svg class="scena" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<section class="roditelji" id="roditelji">
+  <div class="r-levo">
+    <h2>ŠTA RODiTeLJi PRVO PiTAJU</h2>
+    <ul class="cinjenice"><li>Bez dodatog šećera</li><li>Bez glutena</li><li>Bez aditiva</li><li>Posno</li><li>Vegansko</li></ul>
+  </div>
+  <div class="r-desno">
+    <details><summary>Kako je slatko ako nema dodatog šećera?</summary><p>Zamislite šljivu i suvu šljivu. Kad se voće suši, gubi deo vode, a šećeri koji su već u njemu ostaju. Zato je suvo voće slađe iako mu ništa nije dodato.</p></details>
+    <details><summary>Zašto onda na kutiji piše „od kojih šećeri“?</summary><p>Taj broj pokazuje koliko šećera ukupno ima u rolnici, uključujući i one iz voća. „Bez dodatog šećera“ govori o tome kako je rolnica napravljena.</p></details>
+    <details><summary>Kako se čuvaju?</summary><p>U frižideru. Hladnoća pomaže da rolnice duže zadrže svežinu, u okviru roka navedenog na pakovanju. Jedu se i hladne i na sobnoj temperaturi, a ukus se malo razlikuje.</p></details>
+  </div>
+  <div class="profesor" aria-hidden="true"></div>
+</section>
+
+<section class="porudzbina" id="porudzbina">
+  <h2>KOJU KUTiJU OTVARAŠ PRVU?</h2>
+  <div class="kutije"></div>
+  <form class="korpa" novalidate>
+    <div class="k-pregled" aria-live="polite">
+      <ul class="k-lista"></ul>
+      <p class="k-ukupno"></p>
+      <p class="g-korpa" role="alert"></p>
+    </div>
+    <div class="k-polja">
+      <label class="polje p-ime"><span>Ime i prezime</span><input name="ime" autocomplete="name" maxlength="80" aria-describedby="g-ime"><small id="g-ime" role="alert"></small></label>
+      <label class="polje p-telefon"><span>Telefon</span><input name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" aria-describedby="g-telefon"><small id="g-telefon" role="alert"></small></label>
+      <label class="polje p-adresa"><span>Ulica i broj</span><input name="adresa" autocomplete="street-address" maxlength="120" aria-describedby="g-adresa"><small id="g-adresa" role="alert"></small></label>
+      <label class="polje p-posta"><span>Poštanski broj</span><input name="posta" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-describedby="g-posta"><small id="g-posta" role="alert"></small></label>
+      <label class="polje p-mesto"><span>Mesto</span><input name="mesto" autocomplete="address-level2" maxlength="60" aria-describedby="g-mesto"><small id="g-mesto" role="alert"></small></label>
+      <label class="polje p-napomena"><span>Napomena, ako je imaš</span><textarea name="napomena" rows="2" maxlength="400"></textarea></label>
+      <input class="zamka" name="sajt" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="dugme plavo posalji">Pripremi porudžbinu</button>
+      <p class="napomena">Cenu i isporuku potvrđujemo pre slanja.</p>
+    </div>
+  </form>
+  <div class="ishod" hidden></div>
+</section>
+
+<section class="igre" id="igre">
+  <h2>iGRAJ SE SA ČUDOViŠTiMA</h2>
+  <div class="igraliste">
+    <div class="ja">
+      <input type="text" maxlength="12" placeholder="Upiši svoje ime" aria-label="Tvoje ime" autocomplete="off" spellcheck="false" enterkeyhint="done">
+      <button class="ja-lik" data-obuci aria-label="Obuci svoje čudovište"></button>
+      <div class="ja-red"><span class="frul"><img src="assets/frulica.svg" alt="Frulice" loading="lazy"><b>0</b></span><button class="dugme zuto" data-obuci>Obuci čudovište</button></div>
+      <div class="ja-nalog"></div>
+    </div>
+    <div class="karte">
+      <button class="karta k-trka" data-igra="trka"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">TRKA ZA ROLNiCAMA</span><span class="k-dan"></span></button>
+      <button class="karta k-rec" data-igra="rec"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">SASTAVi ReČ</span><span class="k-dan"></span></button>
+      <button class="karta k-spoji" data-igra="spoji"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">SPOJi TRi</span><span class="k-dan"></span></button>
+      <button class="karta k-uhvati" data-igra="uhvati"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">UHVATi VOĆe</span><span class="k-dan"></span></button>
+      <button class="karta k-memorija" data-igra="memorija"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">MEMORiJA</span><span class="k-dan"></span></button>
+      <button class="karta k-lavirint" data-igra="lavirint"><span class="k-crtez" aria-hidden="true"></span><span class="k-ime">LAViRiNT</span><span class="k-dan"></span></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo" data-logo></div>
+  <p>Ručno pravljene voćne rolnice</p>
+  <a href="https://www.instagram.com/frully_rs/" target="_blank" rel="noopener">Instagram: @frully_rs</a>
+</footer>
+<script type="module" src="js/main.js?v=261228020059"></script>
+</body>
+</html>
