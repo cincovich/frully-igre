@@ -224,7 +224,7 @@ $$('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('
 /* ---------- oči prate pokazivač, trepću ---------- */
 const uKadru = new Set();
 const oci = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? uKadru.add(e.target) : uKadru.delete(e.target)));
-const prati = () => { oci.disconnect(); uKadru.clear(); $$('.cudo,.ikona,.voce').forEach(c => oci.observe(c)); };
+const prati = () => { oci.disconnect(); uKadru.clear(); $$('.cudo,.ikona,.voce', $('dialog[open]') || document) /* dok je igra otvorena, strana iza nje miruje */.forEach(c => oci.observe(c)); };
 prati();
 let mx = null, my = 0, gleda = false;
 function gledaj() {
@@ -268,4 +268,4 @@ const kreni = () => {
   setTimeout(() => document.documentElement.classList.add('spremno'), mirno ? 0 : 250);
   setTimeout(() => masi($('.s2')), 1700);
 };
-Promise.all([Promise.race([document.fonts.ready, cekaj(2500)]), cekaj(1500)]).then(kreni);
+Promise.all([Promise.race([document.fonts.ready, cekaj(2500)]), cekaj(1000)]).then(kreni);

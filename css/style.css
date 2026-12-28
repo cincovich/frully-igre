@@ -124,13 +124,17 @@ position:relative;z-index:3;margin-top:calc(var(--kos)*-1);height:max(100vh,660p
 /* igre */
 .igre{position:relative;z-index:7;margin-top:calc(var(--kos)*-1);clip-path:polygon(0 0,100% var(--kos),100% 100%,0 100%);background:var(--nar);padding:calc(var(--kos) + clamp(56px,9vh,110px)) var(--ivica) clamp(56px,9vh,110px)}
 .igre h2{font-size:clamp(52px,7.6vw,146px);color:var(--krem)}
-.karte{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,32px);margin-top:clamp(28px,4vw,64px)}
+.karte{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,32px);margin-top:clamp(28px,4vw,64px)}
 .karta{display:flex;flex-direction:column;text-align:left;padding:0;background:var(--plava);color:#fff}
 .k-crtez{display:block;aspect-ratio:1;overflow:hidden;position:relative}.k-ime{padding:.5em .6em .55em;font:400 clamp(34px,3vw,58px)/.92 "Mouse Memoirs",sans-serif;transition:background-color var(--brzo) var(--e)}
 .k-trka .k-ime{background:#1d3f92}.k-iksoks{background:var(--zuta);color:var(--tinta)}.k-iksoks .k-ime{background:var(--krem)}.k-puzle{background:var(--zelena)}.k-puzle .k-ime{background:#143629}
-.c-trka{position:absolute;inset:0;background:linear-gradient(var(--nebo) 0 0) 0 100%/100% 20% no-repeat}.c-trka .cudo{position:absolute;width:50%;left:8%;bottom:25%}.c-trka .c-kocke{position:absolute;width:36%;right:7%;bottom:17%}
+.k-ime{flex:1;display:flex;align-items:center}.k-crtez{contain:strict}.k-trka{grid-column:span 2}.k-trka .k-crtez{aspect-ratio:auto;flex:1}.k-trka .k-ime{flex:none}
+.k-rolnica{background:var(--krem);color:var(--tinta)}.k-rolnica .k-ime{background:var(--zuta)}.k-uhvati{background:var(--nebo);color:var(--tinta)}.k-uhvati .k-ime{background:#fff}.k-memorija{background:#1d3f92}.k-memorija .k-ime{background:var(--tinta)}.k-obuci{background:var(--lime);color:var(--tinta)}.k-obuci .k-ime{background:var(--krem)}.k-melodija{background:var(--tinta)}.k-melodija .k-ime{background:var(--plava)}.k-viri{background:var(--zuta);color:var(--tinta)}.k-viri .k-ime{background:var(--krem)}.k-lavirint{background:var(--zelena)}.k-lavirint .k-ime{background:#143629}.k-spoji{background:var(--nebo);color:var(--tinta)}.k-spoji .k-ime{background:#fff}
+.k-crtez>svg:not(.c-puzle){position:absolute;inset:0;width:100%;height:100%}
+.c-trka{position:absolute;inset:0;background:linear-gradient(var(--nebo) 0 0) 0 100%/100% 20% no-repeat}.c-trka .cudo{position:absolute;width:auto;height:74%;left:14%;bottom:12%}.c-trka .c-kocke{position:absolute;width:22%;right:12%;bottom:17%}
 .trci .noga-l{transform:rotate(38deg)}.trci .noga-d{transform:rotate(-38deg)}.trci .ruka-l{transform:rotate(48deg)}.trci .ruka-d{transform:rotate(-48deg)}
 .c-iks{position:absolute;inset:9%;display:grid;grid-template-columns:repeat(3,1fr);gap:4%}.c-iks i{background:#fff;aspect-ratio:1;padding:12%}
+.karta .c-presek{position:absolute;inset:auto auto auto auto!important;right:4%!important;left:auto!important;top:26%!important;width:50%!important;height:50%!important}.karta .c-obuci{position:absolute;width:62%!important;height:auto!important;left:19%!important;top:4%!important}
 .c-puzle{position:absolute;inset:11%;width:78%;height:78%;overflow:visible}
 
 .u-igri{overflow:hidden}
@@ -232,7 +236,7 @@ footer a{margin-left:auto;font-weight:700;padding:.5em 0}
  .nastanak{height:360vh}
  .korak{grid-template-columns:1fr;gap:14px}.korak h2{font-size:clamp(50px,min(15vw,9svh),110px)}
  .scena{height:58%}
- .karte{grid-template-columns:1fr 1fr}.k-trka{grid-column:1/-1}.k-trka .k-crtez{aspect-ratio:16/11}.c-trka .cudo{width:30%;left:15%}.c-trka .c-kocke{width:25%;right:13%}
+ .karte{grid-template-columns:1fr 1fr}.k-trka .k-crtez{aspect-ratio:16/11;flex:none}.karta .k-ime{font-size:clamp(29px,8.4vw,52px)}
  .iks-okvir{grid-template:auto auto 1fr/1fr;align-items:start;padding-top:0}.iks-tabla{width:min(100%,54vh);justify-self:center}.iks-strana{display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;gap:0 16px}.iks-lik{grid-row:1/3;width:min(24vw,13vh);margin:0}.iks-status{min-height:2.7em;margin:0;align-self:end}.iks-rez{align-self:start}.dvoje .iks-lik{display:none}
  .iks-okvir .i-izbor{flex-wrap:nowrap;width:100%}.iks-okvir .i-izbor button{flex:1;padding:4px;flex-direction:column;height:66px;gap:0;font-size:14px;min-width:0}.iks-okvir .i-izbor .ikona{width:34px;height:34px}
  .roditelji{grid-template-columns:1fr;padding-bottom:clamp(220px,64vw,420px)}

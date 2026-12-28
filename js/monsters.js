@@ -35,6 +35,11 @@ const TEETH = {
   sljiva:  [[178, 252, 26, 26], [240, 252, 24, 24]],
 };
 
+// Položaj kape, krune i drške naočara na svakoj glavi (za igru sa oblačenjem)
+const KAPA = { jabuka: '', kajsija: 'translate(0 -52)', sljiva: 'translate(15 -26) scale(.93)' };
+const KRUNA = { jabuka: 'translate(0 8)', kajsija: 'translate(0 -10)', sljiva: 'translate(0 -8)' };
+const NOSAC = { jabuka: 'M66 172L166 182M278 182L374 172', kajsija: 'M84 134L130 140M304 132L352 134M190 172L200 186M246 166L238 182', sljiva: 'M92 158L162 164M282 164L348 158' };
+
 function hand(x, y, rot, s, pose) {
   const f = pose === 'mir'
     ? '<path d="M-7 -8L-17 -40M7 -8L15 -42"/>'
@@ -72,11 +77,11 @@ const headphones = (c, cd, x1, x2, top) => ({
 
 /**
  * @param {'jabuka'|'kajsija'|'sljiva'} k
- * @param {{pose?:'mase'|'gura'|'mir'|'stoji', bare?:boolean, monokl?:boolean, cls?:string, attrs?:string}} o
+ * @param {{pose?:'mase'|'gura'|'mir'|'stoji', bare?:boolean, monokl?:boolean, glava?:'kapa'|'slusalice'|'kruna'|'nista', naocare?:'okvir'|'tamne', boje?:object, cls?:string, attrs?:string}} o
  */
 export function monster(k, o = {}) {
   const id = 'm' + (++n);
-  const s = SKIN[k], w = WEAR[k], bare = !!o.bare;
+  const s = SKIN[k], w = o.boje ? { ...WEAR[k], ...o.boje } : WEAR[k], bare = !!o.bare, naGlavi = o.glava || (bare ? '' : k === 'jabuka' ? 'kapa' : 'slusalice');
   const pose = o.pose || 'mase';
 
   const eyes = EYES[k].map(([x, y, r, lid], i) => `
@@ -94,14 +99,17 @@ export function monster(k, o = {}) {
     sljiva: `<g fill="${s.d}" opacity=".7"><ellipse cx="122" cy="226" rx="8" ry="13" transform="rotate(12 122 226)"/><ellipse cx="136" cy="256" rx="6" ry="9"/><ellipse cx="318" cy="240" rx="8" ry="13" transform="rotate(-14 318 240)"/><ellipse cx="308" cy="272" rx="5" ry="8"/></g>`,
   }[k];
 
-  const hp = bare || k === 'jabuka' ? null : k === 'kajsija' ? headphones('#2f7be8', '#174a9e', 64, 376, 34) : headphones('#4a8cf0', '#1d3f8c', 84, 356, 18);
-  const cap = k === 'jabuka' && !bare ? `
+  const hp = naGlavi !== 'slusalice' ? null : k === 'jabuka' ? headphones('#9a4fe0', '#4c1486', 72, 368, 44) : k === 'kajsija' ? headphones('#2f7be8', '#174a9e', 64, 376, 34) : headphones('#4a8cf0', '#1d3f8c', 84, 356, 18);
+  const cap = naGlavi === 'kapa' ? `<g transform="${KAPA[k]}">
     <path d="M334 134C380 116 424 132 436 170C404 186 362 178 336 160Z" fill="${w.d}"/>
     <path d="M334 134C380 112 420 128 434 162C402 172 364 164 336 150Z" fill="${w.m}"/>
     <path d="M66 162C56 56 150 12 232 18C322 24 380 84 374 162C300 112 144 108 66 162Z" fill="url(#${id}h)"/>
     <path d="M66 162C144 108 300 112 374 162L373 146C300 96 144 92 65 146Z" fill="${w.d}"/>
     <path d="M190 118C192 76 262 74 270 120C244 112 216 112 190 118Z" fill="${s.d}"/><path d="M190 118C216 108 246 108 270 120L271 132C246 120 214 119 189 130Z" fill="${w.m}"/>
-    <path d="M112 92C128 58 160 42 188 38" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".28"/>` : '';
+    <path d="M112 92C128 58 160 42 188 38" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".28"/></g>` : '';
+  const kruna = naGlavi === 'kruna' ? `<g transform="${KRUNA[k]}"><path d="M118 100L104 6L162 56L220 -18L278 56L336 6L322 100Q220 74 118 100Z" fill="#f8da48"/><path d="M118 100Q220 74 322 100L325 80Q220 54 115 80Z" fill="#dcb51e"/><g fill="#dd552b"><circle cx="104" cy="6" r="11"/><circle cx="220" cy="-18" r="12"/><circle cx="336" cy="6" r="11"/></g></g>` : '';
+  const okv = o.naocare && EYES[k].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 5}" fill="${o.naocare === 'tamne' ? '#16131d' : 'none'}" stroke="${o.naocare === 'tamne' ? '#16131d' : '#dd552b'}" stroke-width="12"/>${o.naocare === 'tamne' ? `<path d="M${x - r * .5} ${y + r * .1}L${x} ${y - r * .55}" stroke="#fff" stroke-width="9" opacity=".5"/>` : ''}`).join('');
+  const naocare = okv ? `<path d="${NOSAC[k]}" fill="none" stroke="${o.naocare === 'tamne' ? '#16131d' : '#dd552b'}" stroke-width="12"/>${okv}` : '';
 
   const hoodie = bare ? '' : `
     <ellipse cx="220" cy="352" rx="92" ry="32" fill="${w.d}"/>
@@ -141,8 +149,8 @@ export function monster(k, o = {}) {
       ${hp ? hp.band : ''}
       <path d="${HEAD[k]}" fill="url(#${id}s)"/>
       <path d="${HEAD[k]}" fill="none" stroke="${s.l}" stroke-width="5" opacity=".28"/>
-      ${spots}${cap}${stem(k, bare)}${hp ? hp.cups : ''}
-      ${eyes}${mon}
+      ${spots}${cap}${stem(k, bare || (k === 'jabuka' && naGlavi !== 'kapa'))}${hp ? hp.cups : ''}${kruna}
+      ${eyes}${naocare}${mon}
       <g class="usta" style="transform-origin:222px 268px"><path d="${MOUTH[k]}" fill="#2b0d1a"/><g clip-path="url(#${id}m)"><ellipse cx="226" cy="338" rx="46" ry="34" fill="#ea4f8b"/><ellipse cx="216" cy="326" rx="20" ry="9" fill="#ff8db7" opacity=".7"/>${TEETH[k].map(([x, y, a, b]) => `<rect x="${x}" y="${y - 4}" width="${a}" height="${b + 4}" rx="9" fill="#fff"/>`).join('')}</g></g>
     </g>
     ${armL}${bare || pose === 'gura' ? '' : armR}

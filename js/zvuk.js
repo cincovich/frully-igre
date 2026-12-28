@@ -1,7 +1,7 @@
 // Sav zvuk nastaje u pregledaču (Web Audio), bez audio fajlova.
 // stanje: null = još nije birano (čuju se samo dodir čudovišta i igre), true = muzika i svi efekti, false = tišina
 const KLJUC = 'frully-zvuk';
-let ctx, izlaz, muz, efe, sum, stanje = null, korakM = 0, sledeci = 0, sat = 0, brzina = 1, ukus = 'sljiva';
+let ctx, izlaz, muz, efe, sum, stanje = null, korakM = 0, sledeci = 0, sat = 0, brzina = 1, ukus = 'sljiva', prigusi = false;
 const slusaoci = new Set(), naUdar = new Set();
 try { if (localStorage.getItem(KLJUC) === 'ne') stanje = false; } catch {}
 const hz = m => 440 * 2 ** ((m - 69) / 12);
@@ -41,11 +41,11 @@ const MEL = {
 };
 const SVIRA = {
   // zviždanje koje „uklizava“ u ton
-  sljiva: (t, m, d) => { const o = ctx.createOscillator(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain(), f = hz(m), k = d * 1.7; o.frequency.setValueAtTime(f * .84, t); o.frequency.exponentialRampToValueAtTime(f, t + .11); l.frequency.value = 5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * .014, t + .3); l.connect(lg).connect(o.frequency); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.2, t + .06); g.gain.setValueAtTime(.17, t + k * .6); g.gain.linearRampToValueAtTime(.0001, t + k); o.connect(g).connect(muz); o.start(t); l.start(t); o.stop(t + k + .02); l.stop(t + k + .02); dah(t, .09, { f: f * 1.5, q: 2, jac: .03, cilj: muz }); },
+  sljiva: (t, m, d, cilj = muz) => { const o = ctx.createOscillator(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain(), f = hz(m), k = d * 1.7; o.frequency.setValueAtTime(f * .84, t); o.frequency.exponentialRampToValueAtTime(f, t + .11); l.frequency.value = 5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * .014, t + .3); l.connect(lg).connect(o.frequency); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.2, t + .06); g.gain.setValueAtTime(.17, t + k * .6); g.gain.linearRampToValueAtTime(.0001, t + k); o.connect(g).connect(cilj); o.start(t); l.start(t); o.stop(t + k + .02); l.stop(t + k + .02); dah(t, .09, { f: f * 1.5, q: 2, jac: .03, cilj }); },
   // mekana kalimba sa „blup“ na početku
-  jabuka: (t, m) => { ton(t, hz(m), .6, { jac: .34, cilj: muz }); ton(t, hz(m) * 3, .12, { jac: .05, cilj: muz }); ton(t, hz(m) * .5, .07, { na: hz(m), jac: .16, cilj: muz }); },
+  jabuka: (t, m, d, cilj = muz) => { ton(t, hz(m), .6, { jac: .34, cilj }); ton(t, hz(m) * 3, .12, { jac: .05, cilj }); ton(t, hz(m) * .5, .07, { na: hz(m), jac: .16, cilj }); },
   // trombon koji govori „va-va“
-  kajsija: (t, m, d) => { const o = ctx.createOscillator(), b = ctx.createBiquadFilter(), g = ctx.createGain(), f = hz(m), k = d * 1.5; o.type = 'sawtooth'; o.frequency.setValueAtTime(f * .9, t); o.frequency.linearRampToValueAtTime(f, t + .08); b.type = 'lowpass'; b.Q.value = 6; b.frequency.setValueAtTime(260, t); b.frequency.linearRampToValueAtTime(980, t + k * .4); b.frequency.linearRampToValueAtTime(280, t + k); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.2, t + .05); g.gain.setValueAtTime(.18, t + k * .7); g.gain.linearRampToValueAtTime(.0001, t + k); o.connect(b).connect(g).connect(muz); o.start(t); o.stop(t + k + .02); },
+  kajsija: (t, m, d, cilj = muz) => { const o = ctx.createOscillator(), b = ctx.createBiquadFilter(), g = ctx.createGain(), f = hz(m), k = d * 1.5; o.type = 'sawtooth'; o.frequency.setValueAtTime(f * .9, t); o.frequency.linearRampToValueAtTime(f, t + .08); b.type = 'lowpass'; b.Q.value = 6; b.frequency.setValueAtTime(260, t); b.frequency.linearRampToValueAtTime(980, t + k * .4); b.frequency.linearRampToValueAtTime(280, t + k); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.2, t + .05); g.gain.setValueAtTime(.18, t + k * .7); g.gain.linearRampToValueAtTime(.0001, t + k); o.connect(b).connect(g).connect(cilj); o.start(t); o.stop(t + k + .02); },
 };
 const tuba = (t, m, d) => { const f = hz(m + 12); ton(t, f * .8, .06, { na: f, tip: 'triangle', jac: .3, cilj: muz }); ton(t + .05, f, d, { tip: 'triangle', jac: .5, ulaz: .02, cilj: muz }); ton(t + .05, f / 2, d, { jac: .3, ulaz: .02, cilj: muz }); };
 function svirajKorak(n, t, d) { // n = osmina, 64 u petlji
@@ -76,7 +76,7 @@ export const zvuk = {
   prebaci() {
     stanje = stanje !== true; try { localStorage.setItem(KLJUC, stanje ? 'da' : 'ne'); } catch {}
     clearInterval(sat);
-    if (stanje) { pripremi(); korakM = 0; sledeci = ctx.currentTime + .08; muz.gain.cancelScheduledValues(0); muz.gain.setValueAtTime(.34, ctx.currentTime); sat = setInterval(raspored, 30); }
+    if (stanje) { pripremi(); korakM = 0; sledeci = ctx.currentTime + .08; muz.gain.cancelScheduledValues(0); muz.gain.setValueAtTime(prigusi ? 0 : .34, ctx.currentTime); sat = setInterval(raspored, 30); }
     else if (ctx) muz.gain.setTargetAtTime(0, ctx.currentTime, .04);
     slusaoci.forEach(f => f(stanje));
   },
@@ -84,6 +84,8 @@ export const zvuk = {
   naUdar(f) { naUdar.add(f); return () => naUdar.delete(f); },
   postaviUkus(u) { ukus = u; }, get ukus() { return ukus; },
   tempo(x) { brzina = x; },
+  utisaj(da) { prigusi = da; if (ctx && stanje === true) muz.gain.setTargetAtTime(da ? 0 : .34, ctx.currentTime, .1); },
+  nota: E((t, k, m) => SVIRA[k](t, m, .3, efe)),
   otkljucaj() { if (stanje !== false) pripremi(); },
   skok: E(t => { ton(t, 170, .2, { na: 520, jac: .3 }); ton(t + .03, 340, .16, { na: 900, jac: .07 }); }),
   dno: E(t => ton(t, 130, .1, { na: 55, jac: .5 })),
