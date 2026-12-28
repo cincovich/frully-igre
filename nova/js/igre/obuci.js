@@ -1,8 +1,8 @@
-import { LOGO_W, LOGO_Y } from '../logo.js?v=261228020059';
-import { nap } from '../napredak.js?v=261228020059';
-import { SLOTOVI, VB, obuceno, pozadina, vrhGlave, stavka, kljuc } from '../garderoba.js?v=261228020059';
-import { uSliku } from './crtezi.js?v=261228020059';
-import { slucajno, proba, imeIznad } from './pomoc.js?v=261228020059';
+import { LOGO_W, LOGO_Y } from '../logo.js?v=261228020505';
+import { nap } from '../napredak.js?v=261228020505';
+import { SLOTOVI, VB, obuceno, pozadina, vrhGlave, stavka, kljuc } from '../garderoba.js?v=261228020505';
+import { uSliku } from './crtezi.js?v=261228020505';
+import { slucajno, proba, imeIznad } from './pomoc.js?v=261228020505';
 
 const VS = [-60, -240, 560, 880], TAMNE = ['plava', 'nar', 'more', 'grad', 'bina', 'svemir', 'dzungla'], ROL = '<img src="assets/frulica.svg" alt="">';
 const cist = s => s.replace(/[&<>"]/g, z => `&#${z.charCodeAt(0)};`);

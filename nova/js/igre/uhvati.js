@@ -1,9 +1,9 @@
-import { komp } from '../uredjaj.js?v=261228020059';
-import { LIKOVI, slucajno, slVoce, slMoj, crtajMoj, imeNaGlavi, slKocka, slRolnica, poLiku, rekord, pocetak, platno, mestoNa, proba, frulica } from './pomoc.js?v=261228020059';
-import { nap } from '../napredak.js?v=261228020059';
+import { komp } from '../uredjaj.js?v=261228020505';
+import { LIKOVI, slucajno, slVoce, slMoj, crtajMoj, imeNaGlavi, slKocka, slRolnica, poLiku, rekord, pocetak, platno, mestoNa, proba, frulica } from './pomoc.js?v=261228020505';
+import { nap } from '../napredak.js?v=261228020505';
 
 const SRCE = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C-5 10 2 0 7 1C10 1 12 4 12 5C12 4 14 1 17 1C22 0 29 10 12 21Z"/></svg>';
-export default function (telo, { zvuk, poruka, skloni, otvori, greska }) {
+export default function (telo, { zvuk, poruka, skloni, greska }) {
   telo.innerHTML = '<div class="t-rez"><b class="v-p">0</b><b class="v-z" role="img"></b></div>';
   const eP = telo.querySelector('.v-p'), eZ = telo.querySelector('.v-z'), rek = rekord('uhvati');
   const zivoti = () => { eZ.innerHTML = [0, 1, 2].map(i => SRCE.replace('<svg', `<svg class="${i < S.z ? '' : 'nema'}"`)).join(''); eZ.setAttribute('aria-label', `Životi: ${S.z}`); };
@@ -35,7 +35,7 @@ export default function (telo, { zvuk, poruka, skloni, otvori, greska }) {
   });
   function kraj() {
     P.stani(); stanje = 'kraj'; const nov = rek.probaj(S.p), smeo = nap.ostalo('uhvati'), f = nap.partija(S.f), ost = nap.ostalo('uhvati'); nov || f ? zvuk.pobeda() : zvuk.nereseno();
-    poruka({ naslov: `POeNi: ${S.p}`, frulice: smeo ? f : undefined, tekst: [nov ? 'Novi rekord.' : `Rekord je ${rek.v}.`, f ? `Dobijaš ${frulica(f)}.` : '', ost ? '' : 'Nove frulice u ovoj igri stižu sutra.'].filter(Boolean).join(' '), dugmad: [['Još jednom', kreni], ['Obuci čudovište', () => otvori('obuci')]] });
+    poruka({ naslov: `POeNi: ${S.p}`, frulice: smeo ? f : undefined, tekst: [nov ? 'Novi rekord.' : `Rekord je ${rek.v}.`, f ? `Dobijaš ${frulica(f)}.` : '', ost ? '' : 'Nove frulice u ovoj igri stižu sutra.'].filter(Boolean).join(' '), dugmad: [['Još jednom', kreni]] });
   }
   function kreni() { skloni(); S = nova(); cilj = null; eP.textContent = 0; zivoti(); stanje = 'igra'; P.kreni(); }
   const vodi = e => { if (stanje !== 'igra' || (e.type === 'pointermove' && e.pointerType !== 'mouse' && !e.buttons)) return; cilj = mestoNa(P.c, e)[0] / P.V.w; };

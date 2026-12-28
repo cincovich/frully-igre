@@ -1,6 +1,6 @@
-import { monster, vocka } from '../monsters.js?v=261228020059';
-import { iksSvg, oksSvg, kockaSvg } from './crtezi.js?v=261228020059';
-import { LIKOVI, OBOD, promesaj, proba, nivoi, krajNivoa } from './pomoc.js?v=261228020059';
+import { monster, vocka } from '../monsters.js?v=261228020505';
+import { iksSvg, oksSvg, kockaSvg } from './crtezi.js?v=261228020505';
+import { LIKOVI, OBOD, promesaj, proba, nivoi, krajNivoa } from './pomoc.js?v=261228020505';
 
 const POD = { jabuka: '#1d4a37', kajsija: '#f8da48', sljiva: '#a4c2e8' }, IMENA = { jabuka: 'jabuka', kajsija: 'kajsija', sljiva: 'šljiva' };
 const voce = (k, a) => `<svg viewBox="0 0 100 100">${vocka(k, a, '#1d4a37')}</svg>`;

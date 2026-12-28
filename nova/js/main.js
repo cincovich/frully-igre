@@ -1,8 +1,8 @@
-import { LOGO_W, LOGO_Y } from './logo.js?v=261228020059';
-import { monster, vocka, ikona, okice } from './monsters.js?v=261228020059';
-import { postaviPorudzbinu } from './porudzbina.js?v=261228020059';
-import { zvuk } from './zvuk.js?v=261228020059';
-import { postaviIgraonicu, dugmeZvuka } from './igraonica.js?v=261228020059';
+import { LOGO_W, LOGO_Y } from './logo.js?v=261228020505';
+import { monster, vocka, ikona, okice } from './monsters.js?v=261228020505';
+import { postaviPorudzbinu } from './porudzbina.js?v=261228020505';
+import { zvuk } from './zvuk.js?v=261228020505';
+import { postaviIgraonicu, dugmeZvuka } from './igraonica.js?v=261228020505';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

@@ -1,18 +1,18 @@
-import { monster, vocka, okice } from './monsters.js?v=261228020059';
-import { zvuk } from './zvuk.js?v=261228020059';
-import { kockaSvg } from './igre/crtezi.js?v=261228020059';
-import { nap } from './napredak.js?v=261228020059';
-import { moje } from './garderoba.js?v=261228020059';
-import { postaviNalog } from './nalog.js?v=261228020059';
+import { monster, vocka, okice } from './monsters.js?v=261228020505';
+import { zvuk } from './zvuk.js?v=261228020505';
+import { kockaSvg } from './igre/crtezi.js?v=261228020505';
+import { nap } from './napredak.js?v=261228020505';
+import { moje } from './garderoba.js?v=261228020505';
+import { postaviNalog } from './nalog.js?v=261228020505';
 
 const IGRE = {
-  trka: { ime: 'TRKA ZA ROLNiCAMA', ucitaj: () => import('./igre/trka.js?v=261228020059') },
-  uhvati: { ime: 'UHVATi VOĆe', ucitaj: () => import('./igre/uhvati.js?v=261228020059') },
-  memorija: { ime: 'MEMORiJA', ucitaj: () => import('./igre/memorija.js?v=261228020059') },
-  rec: { ime: 'SASTAVi ReČ', ucitaj: () => import('./igre/rec.js?v=261228020059') },
-  obuci: { ime: 'OBUCi ČUDOViŠTe', ucitaj: () => import('./igre/obuci.js?v=261228020059') },
-  lavirint: { ime: 'LAViRiNT', ucitaj: () => import('./igre/lavirint.js?v=261228020059') },
-  spoji: { ime: 'SPOJi TRi', ucitaj: () => import('./igre/spoji.js?v=261228020059') },
+  trka: { ime: 'TRKA ZA ROLNiCAMA', ucitaj: () => import('./igre/trka.js?v=261228020505') },
+  uhvati: { ime: 'UHVATi VOĆe', ucitaj: () => import('./igre/uhvati.js?v=261228020505') },
+  memorija: { ime: 'MEMORiJA', ucitaj: () => import('./igre/memorija.js?v=261228020505') },
+  rec: { ime: 'SASTAVi ReČ', ucitaj: () => import('./igre/rec.js?v=261228020505') },
+  obuci: { ime: 'OBUCi ČUDOViŠTe', ucitaj: () => import('./igre/obuci.js?v=261228020505') },
+  lavirint: { ime: 'LAViRiNT', ucitaj: () => import('./igre/lavirint.js?v=261228020505') },
+  spoji: { ime: 'SPOJi TRi', ucitaj: () => import('./igre/spoji.js?v=261228020505') },
 };
 export const IKONA_ZVUKA = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18H15L26 8V40L15 30H7Z" fill="currentColor"/><g class="talasi"><path d="M32 17Q37 24 32 31M37 11Q46 24 37 37"/></g><g class="iks"><path d="M33 18L44 30M44 18L33 30"/></g></svg>';
 export function dugmeZvuka(b) {
@@ -22,7 +22,7 @@ export function dugmeZvuka(b) {
 }
 
 let stil; // css igara stiže tek uz prvu igru
-const stilIgara = () => stil ||= new Promise((ok, ne) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/igre.css?v=261228020059'; l.onload = ok; l.onerror = () => { l.remove(); stil = null; ne(new Error('css')); }; document.head.append(l); });
+const stilIgara = () => stil ||= new Promise((ok, ne) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/igre.css?v=261228020505'; l.onload = ok; l.onerror = () => { l.remove(); stil = null; ne(new Error('css')); }; document.head.append(l); });
 
 const OB = { jabuka: '#7fae35', kajsija: '#fb9234', sljiva: '#a469ea' };
 const glavica = (k, x, y, v, r = 0) => `<g transform="translate(${x} ${y}) scale(${v / 100}) rotate(${r} 50 50)">${vocka(k, OB[k], '#1d4a37')}${okice(k)}</g>`;

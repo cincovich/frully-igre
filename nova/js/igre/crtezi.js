@@ -1,5 +1,5 @@
 // Zajednički crteži za igre: rolnica kao iks, presek rolnice kao oks, kocka šećera, i pretvaranje SVG lika u sliku za canvas.
-import { moje, VB } from '../garderoba.js?v=261228020059';
+import { moje, VB } from '../garderoba.js?v=261228020505';
 
 const stap = r => `<g transform="rotate(${r} 50 50)"><rect x="4" y="38" width="92" height="24" rx="11" fill="#43182f"/><rect x="7" y="41" width="86" height="18" rx="9" fill="#8a3647"/><path d="M16 46H80" stroke="#b8606c" stroke-width="4" stroke-linecap="round"/><ellipse cx="91" cy="50" rx="6.5" ry="11" fill="#43182f"/><ellipse cx="91" cy="50" rx="4" ry="8" fill="#5a2a18"/><circle cx="91" cy="47" r="2" fill="#e2b45c"/><circle cx="90.500" cy="53" r="1.700" fill="#e2b45c"/></g>`;
 export const iksSvg = `<svg viewBox="0 0 100 100" aria-hidden="true">${stap(45)}${stap(-45)}</svg>`;

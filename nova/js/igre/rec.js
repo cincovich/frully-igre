@@ -1,7 +1,7 @@
 // Dnevna reč: svima ista, menja se u ponoć. Reči su bez lj, nj i dž, i nijedna nema drugu poznatu reč od istih slova.
-import { nap } from '../napredak.js?v=261228020059';
-import { komp, Dodirni } from '../uredjaj.js?v=261228020059';
-import { pocetak, promesaj, proba, frulica } from './pomoc.js?v=261228020059';
+import { nap } from '../napredak.js?v=261228020505';
+import { komp, Dodirni } from '../uredjaj.js?v=261228020505';
+import { pocetak, promesaj, proba, frulica } from './pomoc.js?v=261228020505';
 
 const RECI = { 'Voće': 'JABUKA KAJSIJA BANANA MALINA JAGODA KUPINA BRESKVA LIMUN ANANAS KRUŠKA LUBENICA BOROVNICA GROŽĐE SMOKVA KIVI RIBIZLA NEKTARINA', 'Životinja': 'SLON ŽIRAFA MAJMUN MEDVED LISICA VEVERICA KROKODIL PINGVIN DELFIN HOBOTNICA LEPTIR PČELA MRAV PATKA KOKOŠKA PAPAGAJ KENGUR SOVA ŽABA KRAVA KAMILA TIGAR JELEN VRABAC RAKUN GUSKA MAČKA HRČAK GUŠTER BUBAMARA SKAKAVAC LEOPARD',
   'Nešto iz kuće': 'STOLICA PROZOR JASTUK ĆEBE ORMAR KAŠIKA ČAŠA OGLEDALO TEPIH KUTIJA', 'U prirodi': 'SUNCE DUGA PLANINA REKA ŠUMA JEZERO LIVADA SNEG MESEC ZVEZDA VULKAN OSTRVO PLAŽA PEČURKA', 'Za igru': 'BICIKL KOCKA BALON TROTINET GITARA KLAVIR ROBOT SANKE TOBOGAN ZMAJ MASKA MAGNET',
@@ -11,7 +11,7 @@ const prost = (a, b) => b ? prost(b, a % b) : a;
 export const dnevna = (d = new Date()) => { let k = 37; while (prost(k, SVE.length) > 1) k++; return SVE[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) * k % SVE.length]; };
 const VREME = 60;
 
-export default function (telo, { zvuk, poruka, skloni, otvori, skok, masi, mirno }) {
+export default function (telo, { zvuk, poruka, skloni, zatvori, skok, masi, mirno }) {
   let rec, opis, polja = [], slova = [], sat = 0, istice = 0, igra = false;
   telo.innerHTML = '<div class="r-okvir"><p class="r-opis"></p><div class="r-vreme" role="timer"><i></i><b></b></div><div class="r-polja"></div><div class="r-slova"></div><p class="r-pomoc" aria-live="polite"></p></div>';
   const $ = s => telo.querySelector(s), eP = $('.r-polja'), eS = $('.r-slova'), pomoc = $('.r-pomoc');
@@ -36,7 +36,7 @@ export default function (telo, { zvuk, poruka, skloni, otvori, skok, masi, mirno
   const vrati = i => { if (!igra || polja[i] == null) return; polja[i] = null; zvuk.klik(); crtaj(); };
   function gotovo(n) {
     if (!telo.isConnected) return; if (n) zvuk.pobeda(); telo.classList.add('igra-se'); if (!n) { [rec, opis] = dnevna(); slova = [...rec]; polja = slova.map((_, i) => i); crtaj(); }
-    const l = poruka({ naslov: rec, moj: true, frulice: n || undefined, tekst: `${n ? `Dobijaš ${frulica(n)}. ` : 'Današnju reč već imaš. '}Nova reč stiže sutra.`, dugmad: [['Obuci čudovište', () => otvori('obuci')]] }); if (n && l) { skok(l, 40); masi(l); }
+    const l = poruka({ naslov: rec, moj: true, frulice: n || undefined, tekst: `${n ? `Dobijaš ${frulica(n)}. ` : 'Današnju reč već imaš. '}Nova reč stiže sutra.`, dugmad: [['Sve igre', zatvori]] }); if (n && l) { skok(l, 40); masi(l); }
   }
   eS.addEventListener('click', e => { const b = e.target.closest('button'); if (b) stavi(+b.dataset.i); }); eP.addEventListener('click', e => { const b = e.target.closest('button'); if (b) vrati(+b.dataset.i); });
   const taster = e => { if (!igra || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Backspace') { e.preventDefault(); return vrati(polja.findLastIndex(x => x != null)); } if (e.key.length !== 1) return; const s = e.key.toUpperCase(), bez = x => ({ Č: 'C', Ć: 'C', Š: 'S', Ž: 'Z', Đ: 'D' })[x] || x, sl = f => slova.findIndex((x, i) => !polja.includes(i) && f(x)); let i = sl(x => x === s); if (i < 0) i = sl(x => bez(x) === s); if (i >= 0) stavi(i); };

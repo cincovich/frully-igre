@@ -1,8 +1,8 @@
-import { vocka } from '../monsters.js?v=261228020059';
-import { komp } from '../uredjaj.js?v=261228020059';
-import { VB } from '../garderoba.js?v=261228020059';
-import { imeNaGlavi } from './pomoc.js?v=261228020059';
-import { delovi, uSliku, uSlikuFajl, kockaSvg } from './crtezi.js?v=261228020059';
+import { vocka } from '../monsters.js?v=261228020505';
+import { komp } from '../uredjaj.js?v=261228020505';
+import { VB } from '../garderoba.js?v=261228020505';
+import { imeNaGlavi } from './pomoc.js?v=261228020505';
+import { delovi, uSliku, uSlikuFajl, kockaSvg } from './crtezi.js?v=261228020505';
 
 const KLJUC = 'frully-rekord-2', VIS = 132, SIR = VIS * 440 / 682, G0 = 2500, SKOK = 860, DUPLI = 720;
 const SVET = [{ neb: [38, 80, 176], tlo: [164, 194, 232], sara: [52, 97, 196] }, { neb: [29, 74, 55], tlo: [164, 208, 95], sara: [42, 96, 72] }, { neb: [248, 218, 72], tlo: [221, 85, 43], sara: [240, 200, 44] }, { neb: [221, 85, 43], tlo: [248, 218, 72], sara: [203, 70, 30] }];

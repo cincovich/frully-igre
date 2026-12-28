@@ -1,8 +1,8 @@
 // Zajedničko za igre: sličice, rekord, početna tabla, izbor nivoa i platno sa petljom.
-import { ikona } from '../monsters.js?v=261228020059';
-import { moje, vrhGlave, VB, VB_GLAVA } from '../garderoba.js?v=261228020059';
-import { nap } from '../napredak.js?v=261228020059';
-import { uSliku, uSlikuFajl, kockaSvg } from './crtezi.js?v=261228020059';
+import { ikona } from '../monsters.js?v=261228020505';
+import { moje, vrhGlave, VB, VB_GLAVA } from '../garderoba.js?v=261228020505';
+import { nap } from '../napredak.js?v=261228020505';
+import { uSliku, uSlikuFajl, kockaSvg } from './crtezi.js?v=261228020505';
 
 export const LIKOVI = ['jabuka', 'kajsija', 'sljiva'];
 export const OBOD = { jabuka: '#7fae35', kajsija: '#fb9234', sljiva: '#a469ea' };
@@ -44,9 +44,9 @@ export function nivoi(telo, { igra, tekst, naStart, zvuk }) {
   }
   telo.append(p); prikazi(); return { prikazi, p, dugme: b };
 }
-export function krajNivoa({ poruka, zvuk, otvori, skok, masi }, { igra, n, zv, naslov, tekst = '', naNivo, sviNivoi }) {
+export function krajNivoa({ poruka, zvuk, skok, masi }, { igra, n, zv, naslov, tekst = '', naNivo, sviNivoi }) {
   const nov = nap.nivo(igra, n, zv), dalje = nap.moze(igra, n + 1); zvuk.pobeda();
-  const l = poruka({ naslov, moj: true, frulice: zv, tekst: [tekst, nov ? `Dobijaš ${frulica(nov)}.` : 'Nagradu za ovaj nivo već imaš.', dalje ? '' : 'Novi nivoi stižu sutra.'].filter(Boolean).join(' '), dugmad: dalje ? [['Sledeći nivo', () => naNivo(n + 1)], ['Svi nivoi', sviNivoi]] : [['Obuci čudovište', () => otvori('obuci')], ['Svi nivoi', sviNivoi]] });
+  const l = poruka({ naslov, moj: true, frulice: zv, tekst: [tekst, nov ? `Dobijaš ${frulica(nov)}.` : 'Nagradu za ovaj nivo već imaš.', dalje ? '' : 'Novi nivoi stižu sutra.'].filter(Boolean).join(' '), dugmad: dalje ? [['Sledeći nivo', () => naNivo(n + 1)], ['Svi nivoi', sviNivoi]] : [['Svi nivoi', sviNivoi]] });
   setTimeout(() => { if (l) { skok(l, 40); masi(l); } }, 400);
 }
 export function platno(telo, { meri, korak, crtaj }) {

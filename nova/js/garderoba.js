@@ -1,6 +1,6 @@
 // Garderoba za čudovište: šta sve postoji, koliko košta i kako se crta. Mere su iz crteža u monsters.js.
-import { monster, EYES } from './monsters.js?v=261228020059';
-import { nap } from './napredak.js?v=261228020059';
+import { monster, EYES } from './monsters.js?v=261228020505';
+import { nap } from './napredak.js?v=261228020505';
 
 const krug = (x, y, r, f, o = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`, put = (d, f, o = '') => `<path d="${d}" fill="${f}" ${o}/>`, crta = (d, b, w, o = '') => `<path d="${d}" fill="none" stroke="${b}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
 const niz = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');

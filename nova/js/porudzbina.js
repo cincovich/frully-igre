@@ -1,5 +1,5 @@
-import { Dodirni } from './uredjaj.js?v=261228020059';
-import { PRIJEM, INSTAGRAM } from './podesavanja.js?v=261228020059';
+import { Dodirni } from './uredjaj.js?v=261228020505';
+import { PRIJEM, INSTAGRAM } from './podesavanja.js?v=261228020505';
 
 const KLJUC = 'frully-igre-porudzbina';
 const cisto = s => s.replace(/\s+/g, ' ').trim();

@@ -1,6 +1,6 @@
 // Nalog preko mejla: šestocifren kod umesto lozinke. Napredak se čuva na serveru i spaja sa onim na uređaju.
-import { PRIJEM } from './podesavanja.js?v=261228020059';
-import { nap } from './napredak.js?v=261228020059';
+import { PRIJEM } from './podesavanja.js?v=261228020505';
+import { nap } from './napredak.js?v=261228020505';
 const K = 'frully-nalog'; let N = null; try { N = JSON.parse(localStorage.getItem(K)); } catch {}
 if (!N?.token || !N?.mejl) N = null;
 const pamti = () => { try { N ? localStorage.setItem(K, JSON.stringify(N)) : localStorage.removeItem(K); } catch {} };

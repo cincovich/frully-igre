@@ -1,6 +1,6 @@
-import { komp } from '../uredjaj.js?v=261228020059';
-import { nap } from '../napredak.js?v=261228020059';
-import { slucajno, slMoj, crtajMoj, imeNaGlavi, slRolnica, platno, mestoNa, proba, nivoi, krajNivoa } from './pomoc.js?v=261228020059';
+import { komp } from '../uredjaj.js?v=261228020505';
+import { nap } from '../napredak.js?v=261228020505';
+import { slucajno, slMoj, crtajMoj, imeNaGlavi, slRolnica, platno, mestoNa, proba, nivoi, krajNivoa } from './pomoc.js?v=261228020505';
 
 // Boje lavirinta prate boju čudovišta: pozadina, staza, trag, zidovi
 const BOJE = { jabuka: ['#1d4a37', '#eef6d8', '#a4d05f', '#143629'], kajsija: ['#dd552b', '#fff0dc', '#ffb067', '#7a2408'], sljiva: ['#4c1486', '#efe6fb', '#b98af0', '#2e0b57'], roze: ['#b53a6b', '#ffeaf2', '#ff9dc0', '#6b1c40'], plava: ['#1f5fc9', '#e6f1ff', '#8fc2ff', '#123d8c'], tirkiz: ['#127a72', '#e2f8f4', '#7fdccf', '#0b4c47'], crvena: ['#9c2212', '#ffe9e3', '#ff9c84', '#5e1208'], srebrna: ['#626d86', '#f3f5fa', '#b9c4da', '#39425a'], zlatna: ['#8c5d04', '#fff7d6', '#f3c62c', '#5c3c00'] };
