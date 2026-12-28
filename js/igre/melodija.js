@@ -1,6 +1,6 @@
-import { monster } from '../monsters.js';
-import { Dodirni } from '../uredjaj.js';
-import { LIKOVI, IMENA, slucajno, rekord, pocetak, proba } from './pomoc.js';
+import { monster } from '../monsters.js?v=261228011025';
+import { Dodirni } from '../uredjaj.js?v=261228011025';
+import { LIKOVI, IMENA, slucajno, rekord, pocetak, proba } from './pomoc.js?v=261228011025';
 
 const NOTA = { jabuka: 72, kajsija: 55, sljiva: 79 };
 export default function (telo, { zvuk, poruka, skloni, skok, prati }) {

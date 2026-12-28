@@ -1,5 +1,5 @@
-import { komp } from '../uredjaj.js';
-import { LIKOVI, IMENA, slucajno, slVoce, slCudo, slKocka, slRolnica, poLiku, rekord, pocetak, platno, mestoNa, proba } from './pomoc.js';
+import { komp } from '../uredjaj.js?v=261228011025';
+import { LIKOVI, IMENA, slucajno, slVoce, slCudo, slKocka, slRolnica, poLiku, rekord, pocetak, platno, mestoNa, proba } from './pomoc.js?v=261228011025';
 
 const TRAJE = 60;
 export default function (telo, { zvuk, poruka, skloni, izbor }) {

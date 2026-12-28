@@ -1,7 +1,7 @@
-import { ikona } from '../monsters.js';
-import { komp } from '../uredjaj.js';
-import { oksSvg } from './crtezi.js';
-import { LIKOVI, OBOD, slucajno, rekord, uURL, mestoNa, proba } from './pomoc.js';
+import { ikona } from '../monsters.js?v=261228011025';
+import { komp } from '../uredjaj.js?v=261228011025';
+import { oksSvg } from './crtezi.js?v=261228011025';
+import { LIKOVI, OBOD, slucajno, rekord, uURL, mestoNa, proba } from './pomoc.js?v=261228011025';
 
 const N = 7, POTEZA = 25;
 const PISTAC = '<svg viewBox="0 0 100 100"><g transform="rotate(24 50 50)"><path d="M50 5C88 14 92 66 50 95C8 66 12 14 50 5Z" fill="#c98a3c"/><path d="M50 5C10 12 4 68 50 95C30 66 30 30 50 5Z" fill="#f0d49a"/><path d="M50 5C90 12 96 68 50 95C70 66 70 30 50 5Z" fill="#e2b45c"/><path d="M50 12C69 32 69 64 50 88C31 64 31 32 50 12Z" fill="#6c9a2e"/><path d="M47 24C38 38 38 58 46 72" fill="none" stroke="#b8dd72" stroke-width="6" stroke-linecap="round"/></g></svg>';

@@ -1,6 +1,6 @@
-import { monster } from '../monsters.js';
-import { Dodirni } from '../uredjaj.js';
-import { iksSvg, oksSvg } from './crtezi.js';
+import { monster } from '../monsters.js?v=261228011025';
+import { Dodirni } from '../uredjaj.js?v=261228011025';
+import { iksSvg, oksSvg } from './crtezi.js?v=261228011025';
 
 const LINIJE = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
 const PROTIV = { jabuka: { ime: 'Jabuka', nasumicno: .7 }, kajsija: { ime: 'Kajsija', nasumicno: .28 }, sljiva: { ime: 'Šljiva', nasumicno: 0 } };

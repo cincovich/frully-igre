@@ -1,6 +1,6 @@
-import { monster, ikona } from '../monsters.js';
-import { komp } from '../uredjaj.js';
-import { LIKOVI, OBOD, IMENA, proba } from './pomoc.js';
+import { monster, ikona } from '../monsters.js?v=261228011025';
+import { komp } from '../uredjaj.js?v=261228011025';
+import { LIKOVI, OBOD, IMENA, proba } from './pomoc.js?v=261228011025';
 
 const KORA = { jabuka: ['#7a3f12', '#c98a3c'], kajsija: ['#a8430c', '#f08a30'], sljiva: ['#3b1222', '#8a3647'] };
 const NADEV = { brauni: { ime: 'Brauni', b: ['#3a160e', '#5a2a18', '#7a3a1e', '#2a0f0a'] }, baklava: { ime: 'Baklava', b: ['#e2b45c', '#c98a3c', '#f0d49a', '#8a5a26'] }, pistac: { ime: 'Pistać i kadaif', b: ['#8fb04a', '#a4d05f', '#e2b45c', '#6c8a2e'] } };

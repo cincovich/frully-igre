@@ -1,5 +1,5 @@
-import { komp } from '../uredjaj.js';
-import { LIKOVI, slucajno, slCudo, slRolnica, poLiku, rekord, pocetak, platno, mestoNa, proba } from './pomoc.js';
+import { komp } from '../uredjaj.js?v=261228011025';
+import { LIKOVI, slucajno, slCudo, slRolnica, poLiku, rekord, pocetak, platno, mestoNa, proba } from './pomoc.js?v=261228011025';
 
 export function napravi(kol, red) { // nasumični lavirint: iz svakog polja vodi tačno jedan put do svakog drugog
   const veze = Array.from({ length: kol * red }, () => new Set()), bio = new Set([0]), stek = [0];

@@ -1,6 +1,6 @@
 // Zajedničko za igre: sličice, rekord, početna tabla i platno sa petljom.
-import { monster, ikona } from '../monsters.js';
-import { uSliku, uSlikuFajl, kockaSvg } from './crtezi.js';
+import { monster, ikona } from '../monsters.js?v=261228011025';
+import { uSliku, uSlikuFajl, kockaSvg } from './crtezi.js?v=261228011025';
 
 export const LIKOVI = ['jabuka', 'kajsija', 'sljiva'];
 export const OBOD = { jabuka: '#7fae35', kajsija: '#fb9234', sljiva: '#a469ea' };

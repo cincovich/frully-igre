@@ -1,7 +1,7 @@
-import { vocka } from '../monsters.js';
-import { komp } from '../uredjaj.js';
-import { LIKOVI, slucajno, slCudo, slKocka, poLiku, rekord, pocetak, platno, mestoNa, proba } from './pomoc.js';
-import { uSliku } from './crtezi.js';
+import { vocka } from '../monsters.js?v=261228011025';
+import { komp } from '../uredjaj.js?v=261228011025';
+import { LIKOVI, slucajno, slCudo, slKocka, poLiku, rekord, pocetak, platno, mestoNa, proba } from './pomoc.js?v=261228011025';
+import { uSliku } from './crtezi.js?v=261228011025';
 
 const KUT = [['#f8da48', '#dcb51e', '#dd552b'], ['#dd552b', '#a83a18', '#f8da48'], ['#1d4a37', '#103024', '#a4d05f']], TRAJE = 45;
 export default function (telo, { zvuk, poruka, skloni }) {

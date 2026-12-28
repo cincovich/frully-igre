@@ -1,6 +1,6 @@
-import { monster, vocka } from '../monsters.js';
-import { iksSvg, oksSvg } from './crtezi.js';
-import { LIKOVI, OBOD, IMENA, promesaj, rekord, proba } from './pomoc.js';
+import { monster, vocka } from '../monsters.js?v=261228011025';
+import { iksSvg, oksSvg } from './crtezi.js?v=261228011025';
+import { LIKOVI, OBOD, IMENA, promesaj, rekord, proba } from './pomoc.js?v=261228011025';
 
 const POD = { jabuka: '#1d4a37', kajsija: '#f8da48', sljiva: '#a4c2e8' };
 const MOTIVI = [

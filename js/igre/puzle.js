@@ -1,5 +1,5 @@
-import { monster, vocka } from '../monsters.js';
-import { uSliku, uSlikuFajl } from './crtezi.js';
+import { monster, vocka } from '../monsters.js?v=261228011025';
+import { uSliku, uSlikuFajl } from './crtezi.js?v=261228011025';
 
 const SLIKE = {
   jabuka: { neb: '#1d4a37', brdo: '#a4d05f', sara: '#2f6b50', cvet: '#c3e58a', pose: 'mase' },

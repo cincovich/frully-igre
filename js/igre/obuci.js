@@ -1,7 +1,7 @@
-import { monster, ikona } from '../monsters.js';
-import { LOGO_W, LOGO_Y } from '../logo.js';
-import { uSliku } from './crtezi.js';
-import { LIKOVI, OBOD, IMENA, promesaj, slucajno, proba } from './pomoc.js';
+import { monster, ikona } from '../monsters.js?v=261228011025';
+import { LOGO_W, LOGO_Y } from '../logo.js?v=261228011025';
+import { uSliku } from './crtezi.js?v=261228011025';
+import { LIKOVI, OBOD, IMENA, promesaj, slucajno, proba } from './pomoc.js?v=261228011025';
 
 const BOJE = { ljubicasta: ['#9a4fe0', '#7429bd', '#4c1486'], plava: ['#3f86ea', '#1f5fc9', '#123d8c'], teget: ['#3d4f93', '#26356f', '#151f49'], crvena: ['#f2795a', '#dd3f26', '#9c2212'], zelena: ['#7cc25a', '#3f8f3a', '#1d5a2a'], zuta: ['#fbe88a', '#f3c62c', '#c2920e'] };
 const IMEB = { ljubicasta: 'Ljubičasta', plava: 'Plava', teget: 'Teget', crvena: 'Crvena', zelena: 'Zelena', zuta: 'Žuta' };
