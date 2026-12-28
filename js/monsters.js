@@ -1,7 +1,7 @@
 // Frully družina: SVG likovi sa odvojenim delovima (ruke, noge, oči, kapci) da mogu da se animiraju.
 let n = 0;
 
-const SKIN = {
+export const SKIN = {
   jabuka:  { l: '#d3f07c', m: '#a2d23f', d: '#5f9a1c', deep: '#3f7414' },
   kajsija: { l: '#ffc07a', m: '#fb9234', d: '#d9600f', deep: '#b84a0a' },
   sljiva:  { l: '#d4aefc', m: '#a469ea', d: '#6a30bd', deep: '#4f1f98' },
@@ -18,7 +18,7 @@ const HEAD = {
   sljiva:  'M220 38C138 38 90 112 90 200C90 300 148 368 222 368C296 368 350 298 350 200C350 112 302 38 220 38Z',
 };
 
-const EYES = {
+export const EYES = {
   jabuka:  [[222, 184, 54, 0.24]],
   kajsija: [[172, 142, 38, 0], [262, 134, 38, 0], [222, 212, 37, 0]],
   sljiva:  [[222, 166, 58, 0]],
@@ -48,18 +48,18 @@ function hand(x, y, rot, s, pose) {
   <g fill="none" stroke="${s.m}" stroke-width="15" stroke-linecap="round">${f}<path d="M12 6L29 -6"/></g><circle r="20" fill="${s.m}"/><circle cx="-5" cy="-5" r="10" fill="${s.l}" opacity=".45"/></g>`;
 }
 
-function arm(cls, d, hx, hy, rot, s, w, bare, pose, ox, oy) {
+function arm(cls, d, hx, hy, rot, s, w, bare, pose, ox, oy, uz = '') {
   const c = bare ? s : w;
   const wd = bare ? 24 : 44;
-  return `<g class="${cls}" style="transform-origin:${ox}px ${oy}px"><path d="${d}" fill="none" stroke="${c.d}" stroke-width="${wd + 5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c.m}" stroke-width="${wd}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c.l}" stroke-width="${wd * .3}" stroke-linecap="round" opacity=".4" transform="translate(-5 -7)"/>${hand(hx, hy, rot, s, pose)}</g>`;
+  return `<g class="${cls}" style="transform-origin:${ox}px ${oy}px"><path d="${d}" fill="none" stroke="${c.d}" stroke-width="${wd + 5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c.m}" stroke-width="${wd}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c.l}" stroke-width="${wd * .3}" stroke-linecap="round" opacity=".4" transform="translate(-5 -7)"/>${uz && `<g transform="translate(${hx} ${hy}) rotate(${pose === 'dole' ? 14 : 8})">${uz}</g>`}${hand(hx, hy, rot, s, pose === 'dole' ? 'mase' : pose)}</g>`;
 }
 
-function leg(cls, x, k, s, w, bare) {
+function leg(cls, x, k, s, w, bare, uz) {
   if (bare) return `<g class="${cls}" style="transform-origin:${x}px 350px"><path d="M${x} 350V430" stroke="${s.d}" stroke-width="26" stroke-linecap="round"/><path d="M${x} 350V430" stroke="${s.m}" stroke-width="20" stroke-linecap="round"/><ellipse cx="${x + (x < 220 ? -8 : 8)}" cy="440" rx="28" ry="15" fill="${s.d}"/></g>`;
   const o = x < 220 ? -1 : 1;
   const stripes = k === 'sljiva' ? `<path d="M${x - 19} 556H${x + 19}M${x - 19} 572H${x + 19}" stroke="#2f6fe0" stroke-width="7"/>` : '';
   return `<g class="${cls}" style="transform-origin:${x}px 480px"><path d="M${x} 480V560" stroke="${w.pants}" stroke-width="42" stroke-linecap="round"/><path d="M${x} 545V590" stroke="${w.sock}" stroke-width="38"/>${stripes}
-  <path d="M${x - 24 * o} 616V588C${x - 24 * o} 574 ${x + 22 * o} 570 ${x + 26 * o} 588C${x + 52 * o} 590 ${x + 58 * o} 602 ${x + 58 * o} 616Z" fill="${w.shoe}"/><path d="M${x - 27 * o} 612H${x + 60 * o}V620Q${x + 60 * o} 630 ${x + 50 * o} 630H${x - 27 * o}Z" fill="#fff"/><path d="M${x + 6 * o} 580L${x + 20 * o} 594M${x + 18 * o} 578L${x + 32 * o} 592" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`;
+  <path d="M${x - 24 * o} 616V588C${x - 24 * o} 574 ${x + 22 * o} 570 ${x + 26 * o} 588C${x + 52 * o} 590 ${x + 58 * o} 602 ${x + 58 * o} 616Z" fill="${w.shoe}"/><path d="M${x - 27 * o} 612H${x + 60 * o}V620Q${x + 60 * o} 630 ${x + 50 * o} 630H${x - 27 * o}Z" fill="#fff"/><path d="M${x + 6 * o} 580L${x + 20 * o} 594M${x + 18 * o} 578L${x + 32 * o} 592" stroke="#fff" stroke-width="5" stroke-linecap="round"/>${uz ? `<g transform="translate(${x} 0) scale(${o} 1)">${uz}</g>` : ''}</g>`;
 }
 
 function stem(k, bare) {
@@ -81,7 +81,7 @@ const headphones = (c, cd, x1, x2, top) => ({
  */
 export function monster(k, o = {}) {
   const id = 'm' + (++n);
-  const s = SKIN[k], w = o.boje ? { ...WEAR[k], ...o.boje } : WEAR[k], bare = !!o.bare, naGlavi = o.glava || (bare ? '' : k === 'jabuka' ? 'kapa' : 'slusalice');
+  const s = o.koza || SKIN[k], dod = o.dod || {}, w = o.boje ? { ...WEAR[k], ...o.boje } : WEAR[k], bare = !!o.bare, naGlavi = o.glava || (bare ? '' : k === 'jabuka' ? 'kapa' : 'slusalice');
   const pose = o.pose || 'mase';
 
   const eyes = EYES[k].map(([x, y, r, lid], i) => `
@@ -116,7 +116,7 @@ export function monster(k, o = {}) {
     <path d="M150 350C122 392 122 452 134 496C188 516 252 516 306 496C318 452 318 392 290 350Z" fill="url(#${id}h)"/>
     <path d="M134 484C188 504 252 504 306 484V500C252 520 188 520 134 500Z" fill="${w.d}"/>
     <path d="M176 446H264L280 488C240 498 200 498 160 488Z" fill="${w.d}" opacity=".5"/>
-    <path d="M196 372V412M244 372V412" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`;
+    ${dod.sara ? `<clipPath id="${id}d"><path d="M150 350C122 392 122 452 134 496C188 516 252 516 306 496C318 452 318 392 290 350Z"/></clipPath><g clip-path="url(#${id}d)">${dod.sara}</g>` : ''}<path d="M196 372V412M244 372V412" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`;
 
   const sh = bare ? [96, 250, 344, 250] : [160, 388, 280, 388];
   let armL, armR;
@@ -129,13 +129,13 @@ export function monster(k, o = {}) {
   } else {
     armL = arm('ruka-l', 'M160 392Q110 414 92 462', 86, 480, 200, s, w, false, 'mase', sh[0], sh[1]);
     armR = pose === 'stoji'
-      ? arm('ruka-d', 'M280 392Q330 414 348 462', 354, 480, 164, s, w, false, 'mase', sh[2], sh[3])
-      : arm('ruka-d', 'M280 394Q352 412 374 346', 380, 324, 10, s, w, false, k === 'sljiva' ? 'mir' : 'mase', sh[2], sh[3]);
+      ? arm('ruka-d', 'M280 392Q330 414 348 462', 354, 480, 164, s, w, false, 'dole', sh[2], sh[3], dod.ruka)
+      : arm('ruka-d', 'M280 394Q352 412 374 346', 380, 324, 10, s, w, false, k === 'sljiva' && !dod.ruka ? 'mir' : 'mase', sh[2], sh[3], dod.ruka);
   }
 
   const mon = o.monokl ? `<circle cx="222" cy="166" r="66" fill="none" stroke="#17131d" stroke-width="12"/><path d="M156 160L96 146" stroke="#17131d" stroke-width="10"/><path d="M288 160L330 152" stroke="#17131d" stroke-width="10"/><path d="M330 154C340 190 322 214 334 250C338 268 328 282 330 296" fill="none" stroke="#17131d" stroke-width="7" stroke-dasharray="9 5"/>` : '';
 
-  return `<svg class="cudo ${k} ${o.cls || ''}" ${o.attrs || ''} viewBox="${bare ? '0 -40 440 500' : '0 -48 440 682'}" aria-hidden="true">
+  return `<svg class="cudo ${k} ${o.cls || ''}" ${o.attrs || ''} viewBox="${o.vb || (bare ? '0 -40 440 500' : '0 -48 440 682')}" aria-hidden="true">
   <defs>
     <radialGradient id="${id}s" cx=".36" cy=".26" r=".82"><stop offset="0" stop-color="${s.l}"/><stop offset=".42" stop-color="${s.m}"/><stop offset="1" stop-color="${s.d}"/></radialGradient>
     <radialGradient id="${id}h" cx=".34" cy=".2" r=".95"><stop offset="0" stop-color="${w.l}"/><stop offset=".5" stop-color="${w.m}"/><stop offset="1" stop-color="${w.d}"/></radialGradient>
@@ -143,16 +143,16 @@ export function monster(k, o = {}) {
     <clipPath id="${id}m"><path d="${MOUTH[k]}"/></clipPath>
   </defs>
   <g class="telo">
-    ${leg('noga-l', 186, k, s, w, bare)}${leg('noga-d', 254, k, s, w, bare)}
+    ${dod.iza || ''}${leg('noga-l', 186, k, s, w, bare, dod.cipele)}${leg('noga-d', 254, k, s, w, bare, dod.cipele)}
     ${pose === 'gura' ? armR : ''}${hoodie}${bare ? armR : ''}
     <g class="glava" style="transform-origin:220px 356px">
       ${hp ? hp.band : ''}
       <path d="${HEAD[k]}" fill="url(#${id}s)"/>
       <path d="${HEAD[k]}" fill="none" stroke="${s.l}" stroke-width="5" opacity=".28"/>
-      ${spots}${cap}${stem(k, bare || (k === 'jabuka' && naGlavi !== 'kapa'))}${hp ? hp.cups : ''}${kruna}
-      ${eyes}${naocare}${mon}
-      <g class="usta" style="transform-origin:222px 268px"><path d="${MOUTH[k]}" fill="#2b0d1a"/><g clip-path="url(#${id}m)"><ellipse cx="226" cy="338" rx="46" ry="34" fill="#ea4f8b"/><ellipse cx="216" cy="326" rx="20" ry="9" fill="#ff8db7" opacity=".7"/>${TEETH[k].map(([x, y, a, b]) => `<rect x="${x}" y="${y - 4}" width="${a}" height="${b + 4}" rx="9" fill="#fff"/>`).join('')}</g></g>
-    </g>
+      ${spots}${cap}${dod.bezPeteljke ? '' : stem(k, bare || (k === 'jabuka' && naGlavi !== 'kapa'))}${hp ? hp.cups : ''}${kruna}${dod.glava ? `<g transform="${KRUNA[k]}">${dod.glava}</g>` : ''}
+      ${dod.ociIspod || ''}${eyes}${naocare}${dod.oci || ''}${mon}
+      <g class="usta" style="transform-origin:222px 268px"><path d="${MOUTH[k]}" fill="#2b0d1a"/><g clip-path="url(#${id}m)"><ellipse cx="226" cy="338" rx="46" ry="34" fill="#ea4f8b"/><ellipse cx="216" cy="326" rx="20" ry="9" fill="#ff8db7" opacity=".7"/>${TEETH[k].map(([x, y, a, b]) => `<rect x="${x}" y="${y - 4}" width="${a}" height="${b + 4}" rx="9" fill="#fff"/>`).join('')}</g></g>${dod.lice || ''}${dod.preko || ''}
+    </g>${dod.vrat || ''}
     ${armL}${bare || pose === 'gura' ? '' : armR}
   </g></svg>`;
 }

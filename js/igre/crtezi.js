@@ -1,5 +1,5 @@
 // Zajednički crteži za igre: rolnica kao iks, presek rolnice kao oks, kocka šećera, i pretvaranje SVG lika u sliku za canvas.
-import { monster } from '../monsters.js?v=261228011025';
+import { moje, VB } from '../garderoba.js?v=261228014855';
 
 const stap = r => `<g transform="rotate(${r} 50 50)"><rect x="4" y="38" width="92" height="24" rx="11" fill="#43182f"/><rect x="7" y="41" width="86" height="18" rx="9" fill="#8a3647"/><path d="M16 46H80" stroke="#b8606c" stroke-width="4" stroke-linecap="round"/><ellipse cx="91" cy="50" rx="6.5" ry="11" fill="#43182f"/><ellipse cx="91" cy="50" rx="4" ry="8" fill="#5a2a18"/><circle cx="91" cy="47" r="2" fill="#e2b45c"/><circle cx="90.500" cy="53" r="1.700" fill="#e2b45c"/></g>`;
 export const iksSvg = `<svg viewBox="0 0 100 100" aria-hidden="true">${stap(45)}${stap(-45)}</svg>`;
@@ -19,8 +19,8 @@ export function uSliku(svg, w, h) {
 export const uSlikuFajl = src => new Promise((ok, ne) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ne; i.src = src; });
 
 // Lik rastavljen na telo, ruke i noge, da u trci svaki deo može da se okreće
-export async function delovi(k, h) {
-  const izvor = monster(k, { pose: 'stoji' }).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'), w = h * 440 / 682, imena = ['noga-l', 'noga-d', 'ruka-l', 'ruka-d'];
+export async function delovi(vis) {
+  const h = vis * VB[3] / 682, izvor = moje({ pose: 'stoji' }).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'), w = h * VB[2] / VB[3], imena = ['noga-l', 'noga-d', 'ruka-l', 'ruka-d'];
   const isecak = sta => {
     const s = new DOMParser().parseFromString(izvor, 'image/svg+xml').documentElement, t = s.querySelector('.telo');
     [...t.children].forEach(c => { const ime = c.getAttribute('class'); if (sta === 'telo' ? imena.includes(ime) : ime !== sta) c.remove(); });
